@@ -31,6 +31,11 @@
 
 (require 'chatu-common)
 
+(defcustom chatu-drawio-executable-path nil
+  "The path for drawio executable. If nil, will try to find it on PATH."
+  :group 'chatu
+  :type 'string)
+
 (defcustom chatu-drawio-executable-func #'chatu-drawio--find-executable
   "The function to find the drawio executable."
   :group 'chatu
@@ -45,7 +50,8 @@
 (defun chatu-drawio--find-executable ()
   "Find the drawio executable on PATH, or else return an error."
   (condition-case nil
-      (file-truename (or (executable-find "draw.io")
+      (file-truename (or chatu-drawio-executable-path
+                         (executable-find "draw.io")
                          ;; for wsl emacs to find windows draw.io.exe
                          (executable-find "draw.io.exe")
                          ;; drawio on gentoo
