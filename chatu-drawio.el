@@ -78,20 +78,20 @@ KEYWORD-PLIST contains parameters from the chatu line."
                 (if (plist-get keyword-plist :crop) "--crop" "")
                 (shell-quote-argument output-ext)
                 (shell-quote-argument input-path)
-                (or page "0")
+                (or page "1")
                 (shell-quote-argument (file-name-with-extension output-path output-ext)))
       (if (plist-get keyword-plist :nopdf)
           (format "%s %s -x %s -p %s -o %s"
                   drawio-path
                   (if (plist-get keyword-plist :crop) "--crop" "")
                   (shell-quote-argument input-path)
-                  (or page "0")
+                  (or page "1")
                   (shell-quote-argument output-path))
         (format "%s %s -x %s -p %s -o %s && %s %s %s && rm %s"
                 drawio-path
                 (if (plist-get keyword-plist :crop) "--crop" "")
                 (shell-quote-argument input-path)
-                (or page "0")
+                (or page "1")
                 (shell-quote-argument output-path-pdf)
                 "pdf2svg"
                 (shell-quote-argument output-path-pdf)
